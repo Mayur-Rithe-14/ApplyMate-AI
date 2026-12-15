@@ -3,11 +3,14 @@ import cors from "cors";
 import helmet from "helmet";
 import cookieParser from "cookie-parser";
 import rateLimit from "express-rate-limit";
+
 import authRoutes from "./routes/authRoutes.js";
 import adminJobRoutes from "./routes/adminJobRoutes.js";
+import adminCompanyRoutes from "./routes/adminCompanyRoutes.js";
 import publicJobRoutes from "./routes/publicJobRoutes.js";
 import resumeRoutes from "./routes/resumeRoutes.js";
 import matchingRoutes from "./routes/matchingRoutes.js";
+import companyJobRoutes from "./routes/companyJobRoutes.js";
 import healthRoutes from "./routes/healthRoutes.js";
 
 const app = express();
@@ -44,11 +47,20 @@ app.use("/api", apiLimiter);
 
 // Health route
 app.use("/api/health", healthRoutes);
+
+// Authentication routes
 app.use("/api/auth", authRoutes);
+
+// Admin routes
 app.use("/api/admin/jobs", adminJobRoutes);
+app.use("/api/admin/companies", adminCompanyRoutes);
+
+// Public routes
 app.use("/api/jobs", publicJobRoutes);
 app.use("/api/resumes", resumeRoutes);
 app.use("/api/matching", matchingRoutes);
+
+app.use("/api/company/jobs", companyJobRoutes);
 
 // Default route
 app.get("/", (req, res) => {

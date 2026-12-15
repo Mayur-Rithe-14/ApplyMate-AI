@@ -5,146 +5,164 @@ const jobSchema = new mongoose.Schema(
     title: {
       type: String,
       required: [true, "Job title is required"],
-      trim: true
+      trim: true,
     },
 
     company: {
       type: String,
       required: [true, "Company name is required"],
-      trim: true
+      trim: true,
+    },
+
+    companyId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Company",
+      default: null,
+    },
+
+    approvalStatus: {
+      type: String,
+      enum: ["not_required", "pending", "approved", "rejected"],
+      default: "not_required",
+    },
+
+    rejectionReason: {
+      type: String,
+      default: "",
     },
 
     companyLogo: {
       type: String,
-      default: ""
+      default: "",
     },
 
     description: {
       type: String,
-      required: [true, "Job description is required"]
+      required: [true, "Job description is required"],
     },
 
-    responsibilities: [{
-      type: String,
-      trim: true
-    }],
+    responsibilities: [
+      {
+        type: String,
+        trim: true,
+      },
+    ],
 
-    requirements: [{
-      type: String,
-      trim: true
-    }],
+    requirements: [
+      {
+        type: String,
+        trim: true,
+      },
+    ],
 
-    skills: [{
-      type: String,
-      trim: true
-    }],
+    skills: [
+      {
+        type: String,
+        trim: true,
+      },
+    ],
 
     industry: {
       type: String,
       default: "Other",
-      trim: true
+      trim: true,
     },
 
     employmentType: {
       type: String,
-      enum: [
-        "Full-time",
-        "Part-time",
-        "Internship",
-        "Contract"
-      ],
-      default: "Full-time"
+      enum: ["Full-time", "Part-time", "Internship", "Contract"],
+      default: "Full-time",
     },
 
     workMode: {
       type: String,
       enum: ["Remote", "Hybrid", "Onsite"],
-      default: "Onsite"
+      default: "Onsite",
     },
 
     location: {
       city: {
         type: String,
-        default: ""
+        default: "",
       },
 
       state: {
         type: String,
-        default: ""
+        default: "",
       },
 
       country: {
         type: String,
-        default: "India"
-      }
+        default: "India",
+      },
     },
 
     salary: {
       min: {
         type: Number,
-        default: 0
+        default: 0,
       },
 
       max: {
         type: Number,
-        default: 0
+        default: 0,
       },
 
       currency: {
         type: String,
-        default: "INR"
+        default: "INR",
       },
 
       period: {
         type: String,
         enum: ["Monthly", "Yearly", "Hourly"],
-        default: "Monthly"
-      }
+        default: "Monthly",
+      },
     },
 
     experience: {
       min: {
         type: Number,
-        default: 0
+        default: 0,
       },
 
       max: {
         type: Number,
-        default: 0
-      }
+        default: 0,
+      },
     },
 
     applicationUrl: {
       type: String,
-      default: ""
+      default: "",
     },
 
     applicationDeadline: {
       type: Date,
-      default: null
+      default: null,
     },
 
     status: {
       type: String,
       enum: ["Draft", "Published", "Closed"],
-      default: "Draft"
+      default: "Draft",
     },
 
     source: {
       type: String,
-      enum: ["Admin", "External API"],
-      default: "Admin"
+      enum: ["Admin", "Company", "External API"],
+      default: "Admin",
     },
 
     createdBy: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
-      required: true
-    }
+      required: true,
+    },
   },
   {
-    timestamps: true
-  }
+    timestamps: true,
+  },
 );
 
 // Search indexes
@@ -152,17 +170,17 @@ jobSchema.index({
   title: "text",
   company: "text",
   description: "text",
-  skills: "text"
+  skills: "text",
 });
 
 jobSchema.index({
   status: 1,
   employmentType: 1,
-  workMode: 1
+  workMode: 1,
 });
 
 jobSchema.index({
-  createdAt: -1
+  createdAt: -1,
 });
 
 const Job = mongoose.model("Job", jobSchema);
