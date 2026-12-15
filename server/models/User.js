@@ -8,7 +8,7 @@ const userSchema = new mongoose.Schema(
       required: [true, "Name is required"],
       trim: true,
       minlength: 2,
-      maxlength: 60
+      maxlength: 60,
     },
 
     email: {
@@ -16,62 +16,64 @@ const userSchema = new mongoose.Schema(
       required: [true, "Email is required"],
       unique: true,
       lowercase: true,
-      trim: true
+      trim: true,
     },
 
     password: {
       type: String,
       required: [true, "Password is required"],
       minlength: 8,
-      select: false
+      select: false,
     },
 
     role: {
       type: String,
-      enum: ["user", "admin"],
-      default: "user"
+      enum: ["user", "company", "admin"],
+      default: "user",
     },
 
     profile: {
       phone: {
         type: String,
-        trim: true
+        trim: true,
       },
 
       location: {
         type: String,
-        trim: true
+        trim: true,
       },
 
       headline: {
         type: String,
-        trim: true
+        trim: true,
       },
 
-      skills: [{
-        type: String,
-        trim: true
-      }],
+      skills: [
+        {
+          type: String,
+          trim: true,
+        },
+      ],
 
       profileImage: {
         type: String,
-        default: ""
-      }
+        default: "",
+      },
     },
 
     isActive: {
       type: Boolean,
-      default: true
+      default: true,
     },
 
     isEmailVerified: {
       type: Boolean,
-      default: false
-    }
+      default: false,
+    },
   },
   {
-    timestamps: true
-  }
+    timestamps: true,
+  },
 );
 
 // Hash password before saving
@@ -85,10 +87,7 @@ userSchema.pre("save", async function () {
 
 // Compare entered password with hashed password
 userSchema.methods.comparePassword = async function (enteredPassword) {
-  return await bcrypt.compare(
-    enteredPassword,
-    this.password
-  );
+  return await bcrypt.compare(enteredPassword, this.password);
 };
 
 const User = mongoose.model("User", userSchema);
