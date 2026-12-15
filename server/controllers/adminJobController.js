@@ -1,9 +1,10 @@
 import mongoose from "mongoose";
 import Job from "../models/Job.js";
+import Company from "../models/Company.js";
 
-// @desc    Create a new job
-// @route   POST /api/admin/jobs
-// @access  Admin
+// @desc Create a new job
+// @route POST /api/admin/jobs
+// @access Admin
 
 export const createJob = async (req, res, next) => {
   try {
@@ -24,7 +25,6 @@ export const createJob = async (req, res, next) => {
       applicationDeadline,
     } = req.body;
 
-    // Basic validation
     if (!title || !company || !description) {
       return res.status(400).json({
         success: false,
@@ -62,15 +62,16 @@ export const createJob = async (req, res, next) => {
   }
 };
 
-// @desc    Get all jobs
-// @route   GET /api/admin/jobs
-// @access  Admin
+// @desc Get all jobs
+// @route GET /api/admin/jobs
+// @access Admin
 
 export const getAllJobs = async (req, res, next) => {
   try {
     const jobs = await Job.find()
       .populate("createdBy", "name email")
-      .sort({createdAt: -1});
+      .populate("companyId")
+      .sort({ createdAt: -1 });
 
     res.status(200).json({
       success: true,
@@ -82,15 +83,38 @@ export const getAllJobs = async (req, res, next) => {
   }
 };
 
-// @desc    Get single job by ID
-// @route   GET /api/admin/jobs/:id
-// @access  Admin
+// @desc Get pending company jobs
+// @route GET /api/admin/jobs/pending
+// @access Admin
+
+export const getPendingCompanyJobs = async (req, res, next) => {
+  try {
+    const jobs = await Job.find({
+      source: "Company",
+      approvalStatus: "pending",
+    })
+      .populate("createdBy", "name email")
+      .populate("companyId")
+      .sort({ createdAt: -1 });
+
+    res.status(200).json({
+      success: true,
+      count: jobs.length,
+      jobs,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// @desc Get single job by ID
+// @route GET /api/admin/jobs/:id
+// @access Admin
 
 export const getSingleJob = async (req, res, next) => {
   try {
-    const {id} = req.params;
+    const { id } = req.params;
 
-    // Validate MongoDB ID
     if (!mongoose.Types.ObjectId.isValid(id)) {
       return res.status(400).json({
         success: false,
@@ -98,7 +122,9 @@ export const getSingleJob = async (req, res, next) => {
       });
     }
 
-    const job = await Job.findById(id).populate("createdBy", "name email");
+    const job = await Job.findById(id)
+      .populate("createdBy", "name email")
+      .populate("companyId");
 
     if (!job) {
       return res.status(404).json({
@@ -116,13 +142,138 @@ export const getSingleJob = async (req, res, next) => {
   }
 };
 
-// @desc    Update an existing job
-// @route   PUT /api/admin/jobs/:id
-// @access  Admin
+// @desc Approve a company job
+// @route PATCH /api/admin/jobs/:id/approve
+// @access Admin
+
+export const approveCompanyJob = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid job ID",
+      });
+    }
+
+    const job = await Job.findById(id);
+
+    if (!job) {
+      return res.status(404).json({
+        success: false,
+        message: "Job not found",
+      });
+    }
+
+    if (job.source !== "Company") {
+      return res.status(400).json({
+        success: false,
+        message: "Only company-submitted jobs require approval",
+      });
+    }
+
+    if (job.approvalStatus !== "pending") {
+      return res.status(400).json({
+        success: false,
+        message: `This job is already ${job.approvalStatus}`,
+      });
+    }
+
+    const company = await Company.findById(job.companyId);
+
+    if (!company || !company.isActive ||
+        company.verificationStatus !== "approved") {
+      return res.status(400).json({
+        success: false,
+        message: "The company is not active and approved",
+      });
+    }
+
+    job.approvalStatus = "approved";
+    job.rejectionReason = "";
+
+    await job.save();
+
+    res.status(200).json({
+      success: true,
+      message: "Company job approved successfully",
+      job,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// @desc Reject a company job
+// @route PATCH /api/admin/jobs/:id/reject
+// @access Admin
+
+export const rejectCompanyJob = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const { rejectionReason } = req.body;
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid job ID",
+      });
+    }
+
+    if (!rejectionReason || !rejectionReason.trim()) {
+      return res.status(400).json({
+        success: false,
+        message: "Rejection reason is required",
+      });
+    }
+
+    const job = await Job.findById(id);
+
+    if (!job) {
+      return res.status(404).json({
+        success: false,
+        message: "Job not found",
+      });
+    }
+
+    if (job.source !== "Company") {
+      return res.status(400).json({
+        success: false,
+        message: "Only company-submitted jobs can be rejected",
+      });
+    }
+
+    if (job.approvalStatus !== "pending") {
+      return res.status(400).json({
+        success: false,
+        message: "Only pending jobs can be rejected",
+      });
+    }
+
+    job.approvalStatus = "rejected";
+    job.rejectionReason = rejectionReason.trim();
+    job.status = "Draft";
+
+    await job.save();
+
+    res.status(200).json({
+      success: true,
+      message: "Company job rejected successfully",
+      job,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// @desc Update an existing job
+// @route PUT /api/admin/jobs/:id
+// @access Admin
 
 export const updateJob = async (req, res, next) => {
   try {
-    const {id} = req.params;
+    const { id } = req.params;
 
     if (!mongoose.Types.ObjectId.isValid(id)) {
       return res.status(400).json({
@@ -176,10 +327,10 @@ export const updateJob = async (req, res, next) => {
   }
 };
 
+// @desc Delete a job
+// @route DELETE /api/admin/jobs/:id
+// @access Admin
 
- // @desc    Delete a job
-// @route   DELETE /api/admin/jobs/:id
-// @access  Admin
 export const deleteJob = async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -187,7 +338,7 @@ export const deleteJob = async (req, res, next) => {
     if (!mongoose.Types.ObjectId.isValid(id)) {
       return res.status(400).json({
         success: false,
-        message: "Invalid job ID"
+        message: "Invalid job ID",
       });
     }
 
@@ -196,7 +347,7 @@ export const deleteJob = async (req, res, next) => {
     if (!job) {
       return res.status(404).json({
         success: false,
-        message: "Job not found"
+        message: "Job not found",
       });
     }
 
@@ -204,17 +355,17 @@ export const deleteJob = async (req, res, next) => {
 
     res.status(200).json({
       success: true,
-      message: "Job deleted successfully"
+      message: "Job deleted successfully",
     });
   } catch (error) {
     next(error);
   }
 };
 
+// @desc Publish a job
+// @route PATCH /api/admin/jobs/:id/publish
+// @access Admin
 
- // @desc    Publish a job
-// @route   PATCH /api/admin/jobs/:id/publish
-// @access  Admin
 export const publishJob = async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -222,7 +373,7 @@ export const publishJob = async (req, res, next) => {
     if (!mongoose.Types.ObjectId.isValid(id)) {
       return res.status(400).json({
         success: false,
-        message: "Invalid job ID"
+        message: "Invalid job ID",
       });
     }
 
@@ -231,33 +382,55 @@ export const publishJob = async (req, res, next) => {
     if (!job) {
       return res.status(404).json({
         success: false,
-        message: "Job not found"
+        message: "Job not found",
       });
     }
 
     if (job.status === "Published") {
       return res.status(400).json({
         success: false,
-        message: "Job is already published"
+        message: "Job is already published",
       });
     }
 
+    // Company jobs must be approved before publishing
+    if (job.source === "Company") {
+      if (job.approvalStatus !== "approved") {
+        return res.status(403).json({
+          success: false,
+          message: "This company job has not been approved yet",
+        });
+      }
+
+      const company = await Company.findById(job.companyId);
+
+      if (!company || !company.isActive ||
+          company.verificationStatus !== "approved") {
+        return res.status(403).json({
+          success: false,
+          message: "The company is not active and approved",
+        });
+      }
+    }
+
     job.status = "Published";
+
     await job.save();
 
     res.status(200).json({
       success: true,
       message: "Job published successfully",
-      job
+      job,
     });
   } catch (error) {
     next(error);
   }
 };
 
-// @desc    Close a job
-// @route   PATCH /api/admin/jobs/:id/close
-// @access  Admin
+// @desc Close a job
+// @route PATCH /api/admin/jobs/:id/close
+// @access Admin
+
 export const closeJob = async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -265,7 +438,7 @@ export const closeJob = async (req, res, next) => {
     if (!mongoose.Types.ObjectId.isValid(id)) {
       return res.status(400).json({
         success: false,
-        message: "Invalid job ID"
+        message: "Invalid job ID",
       });
     }
 
@@ -274,24 +447,25 @@ export const closeJob = async (req, res, next) => {
     if (!job) {
       return res.status(404).json({
         success: false,
-        message: "Job not found"
+        message: "Job not found",
       });
     }
 
     if (job.status === "Closed") {
       return res.status(400).json({
         success: false,
-        message: "Job is already closed"
+        message: "Job is already closed",
       });
     }
 
     job.status = "Closed";
+
     await job.save();
 
     res.status(200).json({
       success: true,
       message: "Job closed successfully",
-      job
+      job,
     });
   } catch (error) {
     next(error);

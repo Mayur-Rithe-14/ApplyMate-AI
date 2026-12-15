@@ -1,20 +1,23 @@
 import express from "express";
 
 import {
-  submitCompanyJob
+  submitCompanyJob,
+  getMyCompanyJobs,
+  getMyCompanyJobById,
+  updateMyCompanyJob,
+  deleteMyCompanyJob,
 } from "../controllers/companyJobController.js";
 
-import {
-  protect,
-  authorize
-} from "../middleware/authMiddleware.js";
+import {protect, authorize} from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
-// All company job routes require company authentication
 router.use(protect, authorize("company"));
 
-// Submit a new job for admin approval
 router.post("/", submitCompanyJob);
+router.get("/", getMyCompanyJobs);
+router.get("/:id", getMyCompanyJobById);
+router.put("/:id", updateMyCompanyJob);
+router.delete("/:id", deleteMyCompanyJob);
 
 export default router;
