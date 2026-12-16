@@ -1,0 +1,906 @@
+/* =========================
+   ADMIN JOBS PAGE
+========================= */
+
+.admin-jobs-page {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.admin-jobs-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.admin-jobs-eyebrow {
+  display: block;
+  margin-bottom: 9px;
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.admin-jobs-header h1 {
+  color: #172554;
+  font-size: 29px;
+  font-weight: 800;
+}
+
+.admin-jobs-header p {
+  margin-top: 7px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.admin-jobs-refresh {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 17px;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-jobs-refresh:hover {
+  background: #f8fafc;
+}
+
+.admin-jobs-refresh:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========================
+   STATISTICS
+========================= */
+
+.admin-jobs-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.admin-job-stat {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 22px 19px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.025);
+}
+
+.admin-job-stat-icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 11px;
+}
+
+.admin-job-stat-icon.blue {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.admin-job-stat-icon.orange {
+  background: #fffbeb;
+  color: #d97706;
+}
+
+.admin-job-stat-icon.green {
+  background: #f0fdf4;
+  color: #16a34a;
+}
+
+.admin-job-stat-icon.red {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.admin-job-stat span {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.admin-job-stat h2 {
+  margin-top: 5px;
+  color: #172554;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+/* =========================
+   JOB LIST SECTION
+========================= */
+
+.admin-jobs-section {
+  padding: 23px;
+  border: 1px solid #e2e8f0;
+  border-radius: 13px;
+  background: #ffffff;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.025);
+}
+
+.admin-jobs-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 21px;
+}
+
+.admin-jobs-section-header h2 {
+  color: #172554;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.admin-jobs-section-header p {
+  margin-top: 6px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.admin-jobs-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 290px;
+  padding: 11px 13px;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #94a3b8;
+}
+
+.admin-jobs-search:focus-within {
+  border-color: #93c5fd;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+}
+
+.admin-jobs-search input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  color: #172554;
+  background: transparent;
+  font-size: 12px;
+}
+
+.admin-jobs-search input::placeholder {
+  color: #94a3b8;
+}
+
+/* =========================
+   FILTERS
+========================= */
+
+.admin-jobs-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.admin-jobs-filters select {
+  min-width: 175px;
+  padding: 10px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  outline: none;
+  background: #ffffff;
+  color: #334155;
+  font-size: 12px;
+}
+
+.admin-jobs-filters select:focus {
+  border-color: #93c5fd;
+}
+
+.admin-jobs-result-count {
+  margin-left: auto;
+  color: #64748b;
+  font-size: 12px;
+}
+
+/* =========================
+   JOB CARDS
+========================= */
+
+.admin-jobs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.admin-job-card {
+  padding: 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 11px;
+  background: #ffffff;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.admin-job-card:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.admin-job-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.admin-job-identity {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+
+.admin-job-avatar {
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.admin-job-identity h3 {
+  color: #172554;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.admin-job-identity p {
+  margin-top: 5px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.admin-job-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 7px;
+}
+
+.job-status,
+.job-approval {
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.job-status.draft {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.job-status.published {
+  background: #f0fdf4;
+  color: #15803d;
+}
+
+.job-status.closed {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.job-approval.pending {
+  background: #fffbeb;
+  color: #b45309;
+}
+
+.job-approval.approved {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.job-approval.rejected {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.job-approval.not_required {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+/* =========================
+   JOB DETAILS
+========================= */
+
+.admin-job-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.admin-job-details span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.admin-job-extra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.admin-job-extra span {
+  padding: 6px 9px;
+  border-radius: 6px;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.admin-job-rejection {
+  margin-top: 14px;
+  padding: 11px 13px;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #991b1b;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* =========================
+   JOB ACTIONS
+========================= */
+
+.admin-job-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.admin-job-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.admin-job-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.admin-job-view-btn {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.admin-job-approve-btn {
+  background: #f0fdf4;
+  color: #15803d;
+}
+
+.admin-job-reject-btn {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.admin-job-publish-btn {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.admin-job-close-btn {
+  background: #fff7ed;
+  color: #c2410c;
+}
+
+.admin-job-delete-btn {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.admin-job-processing {
+  color: #64748b;
+  font-size: 11px;
+}
+
+/* =========================
+   LOADING AND EMPTY STATES
+========================= */
+
+.admin-jobs-loading,
+.admin-jobs-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 230px;
+  color: #94a3b8;
+  text-align: center;
+}
+
+.admin-jobs-loading p,
+.admin-jobs-empty p {
+  font-size: 12px;
+}
+
+.admin-jobs-empty h3 {
+  color: #334155;
+  font-size: 16px;
+}
+
+.admin-jobs-error {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 15px;
+  padding: 12px 14px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 12px;
+}
+
+/* =========================
+   JOB DETAILS MODAL
+========================= */
+
+.admin-job-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.admin-job-modal {
+  width: 100%;
+  max-width: 680px;
+  max-height: 85vh;
+  overflow-y: auto;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.admin-job-modal-header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 22px;
+  border-bottom: 1px solid #e2e8f0;
+  background: #ffffff;
+}
+
+.admin-job-modal-header h2 {
+  color: #172554;
+  font-size: 19px;
+}
+
+.admin-job-modal-header p {
+  margin-top: 6px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.admin-job-modal-header button {
+  border: none;
+  background: transparent;
+  color: #64748b;
+}
+
+.admin-job-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 22px;
+}
+
+.admin-job-modal-body strong {
+  display: block;
+  margin-bottom: 8px;
+  color: #172554;
+  font-size: 13px;
+}
+
+.admin-job-modal-body p,
+.admin-job-modal-body li {
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.admin-job-modal-body ul {
+  padding-left: 20px;
+}
+
+.admin-job-modal-body a {
+  color: #2563eb;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.admin-job-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin-job-skills span {
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 11px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1100px) {
+  .admin-jobs-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .admin-jobs-page {
+    gap: 19px;
+  }
+
+  .admin-jobs-header {
+    align-items: flex-start;
+  }
+
+  .admin-jobs-header h1 {
+    font-size: 23px;
+  }
+
+  .admin-jobs-refresh {
+    padding: 9px;
+    font-size: 0;
+  }
+
+  .admin-jobs-stats {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+
+  .admin-jobs-section {
+    padding: 16px;
+  }
+
+  .admin-jobs-section-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .admin-jobs-search {
+    width: 100%;
+  }
+
+  .admin-jobs-result-count {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .admin-job-card {
+    padding: 15px;
+  }
+
+  .admin-job-card-header {
+    flex-direction: column;
+  }
+
+  .admin-job-badges {
+    justify-content: flex-start;
+  }
+
+  .admin-job-details {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .admin-job-modal-overlay {
+    padding: 10px;
+  }
+
+  .admin-job-modal-header,
+  .admin-job-modal-body {
+    padding: 17px;
+  }
+}
+
+/* =========================================
+   CUSTOM JOB CONFIRMATION MODAL
+========================================= */
+
+.admin-job-confirm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(5px);
+  animation: confirmFadeIn 0.2s ease;
+}
+
+.admin-job-confirm-modal {
+  width: 100%;
+  max-width: 450px;
+  padding: 30px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.2);
+  animation: confirmSlideUp 0.25s ease;
+}
+
+.admin-job-confirm-icon {
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  border-radius: 15px;
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.admin-job-confirm-icon.reject,
+.admin-job-confirm-icon.close,
+.admin-job-confirm-icon.delete {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.admin-job-confirm-icon.approve,
+.admin-job-confirm-icon.publish {
+  background: #ecfdf5;
+  color: #059669;
+}
+
+.admin-job-confirm-modal h2 {
+  margin: 0 0 9px;
+  color: #111827;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.admin-job-confirm-modal > p {
+  margin: 0 0 18px;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.admin-job-confirm-title {
+  padding: 13px 15px;
+  margin-bottom: 20px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Rejection textarea */
+
+.admin-job-rejection-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.admin-job-rejection-field label {
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-job-rejection-input {
+  width: 100%;
+  min-height: 110px;
+  padding: 12px 14px;
+  resize: vertical;
+  outline: none;
+  border: 1px solid #dbe1ea;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #1e293b;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.6;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.admin-job-rejection-input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.admin-job-rejection-input::placeholder {
+  color: #94a3b8;
+}
+
+.admin-job-rejection-field > span {
+  align-self: flex-end;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+/* Modal buttons */
+
+.admin-job-confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.admin-job-confirm-actions button {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 17px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.admin-job-confirm-cancel {
+  background: #ffffff;
+  border: 1px solid #dbe1ea;
+  color: #475569;
+}
+
+.admin-job-confirm-cancel:hover:not(:disabled) {
+  background: #f8fafc;
+  border-color: #94a3b8;
+}
+
+.admin-job-confirm-submit {
+  border: 1px solid transparent;
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.admin-job-confirm-submit:hover:not(:disabled) {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.admin-job-confirm-submit.reject,
+.admin-job-confirm-submit.close,
+.admin-job-confirm-submit.delete {
+  background: #dc2626;
+}
+
+.admin-job-confirm-submit.reject:hover:not(:disabled),
+.admin-job-confirm-submit.close:hover:not(:disabled),
+.admin-job-confirm-submit.delete:hover:not(:disabled) {
+  background: #b91c1c;
+}
+
+.admin-job-confirm-submit.approve,
+.admin-job-confirm-submit.publish {
+  background: #059669;
+}
+
+.admin-job-confirm-submit.approve:hover:not(:disabled),
+.admin-job-confirm-submit.publish:hover:not(:disabled) {
+  background: #047857;
+}
+
+.admin-job-confirm-actions button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Animations */
+
+@keyframes confirmFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes confirmSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 500px) {
+  .admin-job-confirm-modal {
+    padding: 23px 19px;
+    border-radius: 14px;
+  }
+
+  .admin-job-confirm-modal h2 {
+    font-size: 19px;
+  }
+
+  .admin-job-confirm-actions {
+    flex-direction: column-reverse;
+  }
+
+  .admin-job-confirm-actions button {
+    width: 100%;
+  }
+}

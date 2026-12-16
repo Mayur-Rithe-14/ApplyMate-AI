@@ -1,11 +1,24 @@
 import {BrowserRouter, Routes, Route, Navigate} from "react-router-dom";
 
 import {useAuth} from "./context/AuthContext";
+
 import AppLayout from "./components/layout/AppLayout";
+import CompanyLayout from "./components/layout/CompanyLayout";
+import AdminLayout from "./components/layout/AdminLayout";
+
+import Dashboard from "./pages/Dashboard";
 import CVMatching from "./pages/CVMatching";
+import CompanyDashboard from "./pages/company/CompanyDashboard";
+import PostJob from "./pages/company/PostJob";
+import Companies from "./pages/admin/Companies";
+
 import Login from "./pages/auth/Login";
 import Register from "./pages/auth/Register";
+import CompanyRegister from "./pages/auth/CompanyRegister";
+import AdminDashboard from "./pages/admin/AdminDashboard";
+import Jobs from "./pages/admin/Jobs";
 
+// Authentication protection
 const ProtectedRoute = ({children}) => {
   const {user, loading} = useAuth();
 
@@ -20,26 +33,141 @@ const ProtectedRoute = ({children}) => {
   return children;
 };
 
+// Role-based protection
+const RoleRoute = ({allowedRole, children}) => {
+  const {user} = useAuth();
+
+  if (user?.role !== allowedRole) {
+    if (user?.role === "admin") {
+      return <Navigate to="/admin/dashboard" replace />;
+    }
+
+    if (user?.role === "company") {
+      return <Navigate to="/company" replace />;
+    }
+
+    return <Navigate to="/" replace />;
+  }
+
+  return children;
+};
+
 const App = () => {
   return (
     <BrowserRouter>
       <Routes>
+        {/* Public Routes */}
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/company/register" element={<CompanyRegister />} />
 
+        {/* Job Seeker Routes */}
         <Route
           path="/"
           element={
             <ProtectedRoute>
-              <AppLayout>
-                <CVMatching />
-              </AppLayout>
+              <RoleRoute allowedRole="user">
+                <AppLayout>
+                  <Dashboard />
+                </AppLayout>
+              </RoleRoute>
             </ProtectedRoute>
           }
         />
 
-        <Route path="/matching" element={<Navigate to="/" replace />} />
+        <Route
+          path="/matching"
+          element={
+            <ProtectedRoute>
+              <RoleRoute allowedRole="user">
+                <AppLayout>
+                  <CVMatching />
+                </AppLayout>
+              </RoleRoute>
+            </ProtectedRoute>
+          }
+        />
 
+        {/* Company Routes */}
+        <Route
+          path="/company"
+          element={
+            <ProtectedRoute>
+              <RoleRoute allowedRole="company">
+                <CompanyLayout>
+                  <CompanyDashboard />
+                </CompanyLayout>
+              </RoleRoute>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/company/jobs/new"
+          element={
+            <ProtectedRoute>
+              <RoleRoute allowedRole="company">
+                <CompanyLayout>
+                  <PostJob />
+                </CompanyLayout>
+              </RoleRoute>
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Admin Routes */}
+        <Route
+          path="/admin"
+          element={
+            <ProtectedRoute>
+              <RoleRoute allowedRole="admin">
+                <Navigate to="/admin/companies" replace />
+              </RoleRoute>
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Admin Dashboard */}
+        <Route
+          path="/admin/dashboard"
+          element={
+            <ProtectedRoute>
+              <RoleRoute allowedRole="admin">
+                <AdminLayout>
+                  <AdminDashboard />
+                </AdminLayout>
+              </RoleRoute>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/admin/companies"
+          element={
+            <ProtectedRoute>
+              <RoleRoute allowedRole="admin">
+                <AdminLayout>
+                  <Companies />
+                </AdminLayout>
+              </RoleRoute>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/admin/jobs"
+          element={
+            <ProtectedRoute>
+              <RoleRoute allowedRole="admin">
+                <AdminLayout>
+                  <Jobs />
+                </AdminLayout>
+              </RoleRoute>
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Fallback */}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

@@ -387,7 +387,6 @@
   margin-top: 5px;
 }
 
-
 /* =========================
    RESUME PANEL - UPDATED
 ========================= */
@@ -603,7 +602,6 @@
   color: #1d4ed8;
   font-size: 10px;
 }
-
 
 /* =========================
    JOB LISTINGS
@@ -1048,6 +1046,434 @@
 }
 
 /* =========================
+   JOB SEEKER DASHBOARD
+========================= */
+
+.dashboard-page {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.dashboard-welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.dashboard-welcome h1 {
+  margin: 8px 0;
+  font-size: 30px;
+  color: var(--text-primary);
+}
+
+.dashboard-welcome p:not(.eyebrow) {
+  color: var(--text-secondary);
+}
+
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.dashboard-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.dashboard-stat-icon,
+.dashboard-section-icon,
+.dashboard-job-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.dashboard-stat-icon.blue {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.dashboard-stat-icon.green {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.dashboard-stat-icon.purple {
+  background: #f3e8ff;
+  color: #9333ea;
+}
+
+.dashboard-stat-icon.orange {
+  background: #ffedd5;
+  color: #ea580c;
+}
+
+.dashboard-stat-card p {
+  margin-bottom: 6px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.dashboard-stat-card h2 {
+  font-size: 23px;
+  color: var(--text-primary);
+}
+
+.dashboard-resume {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.dashboard-resume-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.dashboard-section-icon {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.dashboard-resume h3 {
+  margin-bottom: 6px;
+}
+
+.dashboard-resume p {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.dashboard-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.dashboard-section-heading h2 {
+  margin-bottom: 6px;
+}
+
+.dashboard-section-heading p {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.dashboard-view-all {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dashboard-job-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dashboard-job-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+}
+
+.dashboard-job-main {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.dashboard-job-icon {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.dashboard-job-card h3 {
+  margin-bottom: 5px;
+}
+
+.dashboard-job-card p {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.dashboard-job-meta {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.dashboard-job-meta span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.dashboard-match {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 65px;
+}
+
+.dashboard-match strong {
+  color: #16a34a;
+  font-size: 22px;
+}
+
+.dashboard-match span {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.dashboard-empty {
+  text-align: center;
+  padding: 45px 20px;
+  color: var(--text-secondary);
+}
+
+.dashboard-empty h3 {
+  margin: 12px 0 8px;
+  color: var(--text-primary);
+}
+
+.dashboard-empty p {
+  margin-bottom: 18px;
+}
+
+.dashboard-loading {
+  padding: 50px;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.dashboard-error {
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+@media (max-width: 1000px) {
+  .dashboard-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-welcome h1 {
+    font-size: 24px;
+  }
+
+  .dashboard-job-card {
+    align-items: flex-start;
+  }
+
+  .dashboard-job-meta {
+    flex-direction: column;
+    gap: 7px;
+  }
+}
+
+/* =========================
+   DASHBOARD UI POLISH
+========================= */
+
+/* Dashboard welcome section */
+.dashboard-welcome {
+  padding: 10px 2px;
+}
+
+.dashboard-welcome h1 {
+  font-size: 32px;
+  font-weight: 750;
+  letter-spacing: -1px;
+  line-height: 1.3;
+}
+
+/* Statistics cards */
+.dashboard-stat-card {
+  min-width: 0;
+  padding: 24px;
+  border-radius: 14px;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.dashboard-stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+}
+
+/* Resume card */
+.dashboard-resume {
+  padding: 22px 24px;
+  min-height: 105px;
+  border-radius: 14px;
+}
+
+.dashboard-resume-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.dashboard-resume-info > div:last-child {
+  min-width: 0;
+}
+
+.dashboard-resume h3 {
+  font-size: 16px;
+  color: var(--text-primary);
+}
+
+.dashboard-resume p {
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* Resume action button */
+.dashboard-resume .outline-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 10px 17px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* Recommended jobs heading */
+.dashboard-section-heading {
+  margin-bottom: 20px;
+}
+
+.dashboard-section-heading h2 {
+  font-size: 21px;
+  color: var(--text-primary);
+}
+
+.dashboard-section-heading p {
+  line-height: 1.6;
+}
+
+/* Recommended job cards */
+.dashboard-job-card {
+  padding: 20px 22px;
+  border-radius: 13px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.dashboard-job-card:hover {
+  border-color: #bfdbfe;
+  box-shadow: 0 5px 18px rgba(15, 23, 42, 0.05);
+}
+
+.dashboard-job-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.dashboard-job-main > div:last-child {
+  min-width: 0;
+}
+
+.dashboard-job-card h3 {
+  font-size: 15px;
+  color: var(--text-primary);
+}
+
+.dashboard-job-card p {
+  line-height: 1.5;
+}
+
+.dashboard-match {
+  padding: 10px 14px;
+  background: #f0fdf4;
+  border: 1px solid #dcfce7;
+  border-radius: 10px;
+}
+
+/* Dashboard empty state */
+.dashboard-empty {
+  border-radius: 14px;
+  padding: 50px 20px;
+}
+
+/* Dashboard responsive layout */
+@media (max-width: 700px) {
+  .dashboard-resume {
+    padding: 18px;
+    align-items: flex-start;
+  }
+
+  .dashboard-resume .outline-button {
+    width: 100%;
+  }
+
+  .dashboard-job-card {
+    padding: 16px;
+  }
+
+  .dashboard-match {
+    padding: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-welcome h1 {
+    font-size: 25px;
+  }
+
+  .dashboard-job-card {
+    flex-direction: column;
+  }
+
+  .dashboard-match {
+    flex-direction: row;
+    gap: 7px;
+    align-items: center;
+  }
+}
+
+/* =========================
    RESPONSIVE DESIGN
 ========================= */
 
@@ -1135,5 +1561,66 @@
 
   .reset-button {
     margin-left: 0;
+  }
+}
+
+
+/* =========================
+   ADMIN NAVBAR
+========================= */
+
+.admin-navbar {
+  flex-wrap: nowrap;
+}
+
+.admin-navbar .brand {
+  flex-shrink: 0;
+}
+
+.admin-navbar .nav-links {
+  flex: 1;
+  justify-content: center;
+}
+
+.admin-navbar .nav-actions {
+  flex-shrink: 0;
+}
+
+.admin-role-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 11px;
+  background: #eff6ff;
+  color: #2563eb;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.admin-navbar .profile-button {
+  white-space: nowrap;
+}
+
+@media (max-width: 850px) {
+  .admin-navbar {
+    flex-wrap: wrap;
+  }
+
+  .admin-navbar .nav-links {
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 500px) {
+  .admin-role-label {
+    display: none;
+  }
+
+  .admin-navbar .profile-button span {
+    display: none;
   }
 }

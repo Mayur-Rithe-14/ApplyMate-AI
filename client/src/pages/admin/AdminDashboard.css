@@ -1,0 +1,405 @@
+/* =========================
+   ADMIN DASHBOARD
+========================= */
+
+.admin-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.admin-dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.admin-dashboard-eyebrow {
+  display: block;
+  margin-bottom: 9px;
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.admin-dashboard-header h1 {
+  color: #172554;
+  font-size: 29px;
+  font-weight: 800;
+}
+
+.admin-dashboard-header p {
+  margin-top: 7px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.admin-dashboard-refresh {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 17px;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-dashboard-refresh:hover {
+  background: #f8fafc;
+}
+
+.admin-dashboard-refresh:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.admin-dashboard-error {
+  padding: 13px 16px;
+  border: 1px solid #fecaca;
+  border-radius: 9px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 13px;
+}
+
+/* =========================
+   STATISTICS
+========================= */
+
+.admin-dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.admin-dashboard-stat {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 23px 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 13px;
+  background: #ffffff;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.025);
+}
+
+.dashboard-stat-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 12px;
+}
+
+.dashboard-stat-icon.blue {
+  color: #2563eb;
+  background: #eff6ff;
+}
+
+.dashboard-stat-icon.orange {
+  color: #d97706;
+  background: #fffbeb;
+}
+
+.dashboard-stat-icon.green {
+  color: #16a34a;
+  background: #f0fdf4;
+}
+
+.dashboard-stat-icon.red {
+  color: #dc2626;
+  background: #fef2f2;
+}
+
+.admin-dashboard-stat span {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.admin-dashboard-stat h2 {
+  margin-top: 5px;
+  color: #172554;
+  font-size: 27px;
+  font-weight: 800;
+}
+
+/* =========================
+   DASHBOARD CONTENT
+========================= */
+
+.admin-dashboard-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.admin-dashboard-panel {
+  min-width: 0;
+  padding: 23px;
+  border: 1px solid #e2e8f0;
+  border-radius: 13px;
+  background: #ffffff;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.025);
+}
+
+.dashboard-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.dashboard-panel-header h2 {
+  color: #172554;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.dashboard-panel-header p {
+  margin-top: 6px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.dashboard-panel-header > button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 11px;
+  border: none;
+  border-radius: 7px;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* =========================
+   RECENT COMPANIES
+========================= */
+
+.recent-company-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.recent-company-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.recent-company-item:last-child {
+  border-bottom: none;
+}
+
+.recent-company-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.recent-company-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.recent-company-info h3 {
+  overflow: hidden;
+  color: #172554;
+  font-size: 13px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recent-company-info span {
+  display: block;
+  margin-top: 5px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.recent-company-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+}
+
+.dashboard-status {
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.dashboard-status.pending {
+  background: #fffbeb;
+  color: #b45309;
+}
+
+.dashboard-status.approved {
+  background: #f0fdf4;
+  color: #15803d;
+}
+
+.dashboard-status.rejected {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.recent-company-date {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #94a3b8;
+  font-size: 10px;
+}
+
+.dashboard-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 180px;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+/* =========================
+   QUICK ACTIONS
+========================= */
+
+.dashboard-quick-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.dashboard-quick-action {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 15px 10px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  text-align: left;
+  transition: background 0.2s;
+}
+
+.dashboard-quick-action:hover {
+  background: #f8fafc;
+}
+
+.quick-action-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.quick-action-icon.pending {
+  background: #fffbeb;
+  color: #d97706;
+}
+
+.dashboard-quick-action > div:nth-child(2) {
+  flex: 1;
+}
+
+.dashboard-quick-action h3 {
+  color: #172554;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.dashboard-quick-action p {
+  margin-top: 5px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.dashboard-quick-action > svg {
+  color: #94a3b8;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1100px) {
+  .admin-dashboard-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-dashboard-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .admin-dashboard {
+    gap: 20px;
+  }
+
+  .admin-dashboard-header {
+    align-items: flex-start;
+  }
+
+  .admin-dashboard-header h1 {
+    font-size: 23px;
+  }
+
+  .admin-dashboard-refresh {
+    padding: 9px;
+    font-size: 0;
+  }
+
+  .admin-dashboard-stats {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .admin-dashboard-stat {
+    padding: 17px;
+  }
+
+  .admin-dashboard-panel {
+    padding: 17px;
+  }
+
+  .recent-company-item {
+    flex-wrap: wrap;
+  }
+
+  .recent-company-meta {
+    align-items: flex-start;
+    margin-left: 52px;
+    width: 100%;
+  }
+}

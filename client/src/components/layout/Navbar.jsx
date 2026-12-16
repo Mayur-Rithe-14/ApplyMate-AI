@@ -1,4 +1,3 @@
-
 import {
   LayoutDashboard,
   FileSearch,
@@ -11,25 +10,25 @@ import {
   LogOut,
 } from "lucide-react";
 
-import { useNavigate } from "react-router-dom";
-import { useAuth } from "../../context/AuthContext";
+import {useNavigate, NavLink} from "react-router-dom";
+import {useAuth} from "../../context/AuthContext";
 
 const Navbar = () => {
   const navigate = useNavigate();
-  const { user, logout } = useAuth();
+  const {user, logout} = useAuth();
 
   const navItems = [
-    { name: "Dashboard", icon: LayoutDashboard, path: "/" },
-    { name: "AI CV Matching", icon: FileSearch, path: "/matching" },
-    { name: "Cover Letters", icon: Mail, path: "/cover-letters" },
-    { name: "AI Interview", icon: BrainCircuit, path: "/interview" },
-    { name: "Activities", icon: Activity, path: "/activities" },
+    {name: "Dashboard", icon: LayoutDashboard, path: "/"},
+    {name: "AI CV Matching", icon: FileSearch, path: "/matching"},
+    {name: "Cover Letters", icon: Mail, path: "/cover-letters"},
+    {name: "AI Interview", icon: BrainCircuit, path: "/interview"},
+    {name: "Activities", icon: Activity, path: "/activities"},
   ];
 
   const handleLogout = async () => {
     try {
       await logout();
-      navigate("/login", { replace: true });
+      navigate("/login", {replace: true});
     } catch (error) {
       console.error("Logout failed:", error);
     }
@@ -41,7 +40,8 @@ const Navbar = () => {
 
   return (
     <header className="navbar">
-      <a href="/" className="brand">
+      {/* Brand */}
+      <NavLink to="/" className="brand">
         <div className="brand-icon">
           <BriefcaseBusiness size={21} />
         </div>
@@ -49,29 +49,30 @@ const Navbar = () => {
         <span>
           ApplyMate<span className="brand-ai"> AI</span>
         </span>
-      </a>
+      </NavLink>
 
+      {/* Navigation Links */}
       <nav className="nav-links">
         {navItems.map((item) => {
           const Icon = item.icon;
 
           return (
-            <a
-              href={item.path}
+            <NavLink
+              to={item.path}
               key={item.name}
-              className={
-                item.name === "AI CV Matching"
-                  ? "nav-link active"
-                  : "nav-link"
+              end={item.path === "/"}
+              className={({isActive}) =>
+                isActive ? "nav-link active" : "nav-link"
               }
             >
               <Icon size={17} />
               <span>{item.name}</span>
-            </a>
+            </NavLink>
           );
         })}
       </nav>
 
+      {/* Right Side Actions */}
       <div className="nav-actions">
         <button className="icon-button" aria-label="Notifications">
           <Bell size={19} />
@@ -84,7 +85,6 @@ const Navbar = () => {
 
         <div className="profile-button">
           <div className="avatar">{getInitial()}</div>
-
           <span>{user?.name || "My Account"}</span>
         </div>
 

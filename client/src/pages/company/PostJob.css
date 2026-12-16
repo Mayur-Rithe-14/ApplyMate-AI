@@ -1,0 +1,338 @@
+/* ==============================
+   POST JOB PAGE
+============================== */
+
+.post-job-page {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-bottom: 40px;
+}
+
+.post-job-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 24px;
+  transition: color 0.2s ease;
+}
+
+.post-job-back:hover {
+  color: var(--primary);
+}
+
+/* ==============================
+   HEADER
+============================== */
+
+.post-job-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.post-job-header-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  background: #eaf1ff;
+  color: #3569d4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.post-job-header h1 {
+  margin: 0 0 7px;
+  font-size: 28px;
+  font-weight: 750;
+  color: var(--text-primary);
+  letter-spacing: -0.7px;
+}
+
+.post-job-header p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ==============================
+   FORM
+============================== */
+
+.post-job-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.post-job-section {
+  background: #ffffff;
+  border: 1px solid #e7eaf0;
+  border-radius: 16px;
+  padding: 26px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.025);
+}
+
+.post-job-section-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 20px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid #edf0f5;
+  color: #3569d4;
+}
+
+.post-job-section-title > svg {
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.post-job-section-title h2 {
+  margin: 0 0 5px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.post-job-section-title p {
+  margin: 0;
+  color: #8490a3;
+  font-size: 13px;
+}
+
+/* ==============================
+   GRID AND FIELDS
+============================== */
+
+.post-job-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 21px 20px;
+}
+
+.post-job-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.post-job-field.full-width {
+  grid-column: 1 / -1;
+}
+
+.post-job-field label {
+  color: #334155;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.post-job-field input,
+.post-job-field select,
+.post-job-field textarea {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  border: 1px solid #dfe4ec;
+  border-radius: 9px;
+  padding: 12px 13px;
+  background: #ffffff;
+  color: #1e293b;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.post-job-field input,
+.post-job-field select {
+  height: 44px;
+}
+
+.post-job-field textarea {
+  resize: vertical;
+  min-height: 110px;
+  line-height: 1.65;
+}
+
+.post-job-field input::placeholder,
+.post-job-field textarea::placeholder {
+  color: #a3adbc;
+}
+
+.post-job-field input:focus,
+.post-job-field select:focus,
+.post-job-field textarea:focus {
+  border-color: #5685e8;
+  box-shadow: 0 0 0 3px rgba(53, 105, 212, 0.1);
+}
+
+.post-job-field small {
+  color: #8994a5;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* ==============================
+   ALERTS
+============================== */
+
+.post-job-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.post-job-alert svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.post-job-alert.error {
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  color: #be123c;
+}
+
+.post-job-alert.success {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #047857;
+}
+
+/* ==============================
+   FORM ACTIONS
+============================== */
+
+.post-job-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 0;
+}
+
+.post-job-cancel,
+.post-job-submit {
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.post-job-cancel {
+  background: #ffffff;
+  color: #475569;
+  border: 1px solid #dfe4ec;
+}
+
+.post-job-cancel:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+.post-job-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: #3569d4;
+  color: #ffffff;
+  border: 1px solid #3569d4;
+  box-shadow: 0 3px 8px rgba(53, 105, 212, 0.16);
+}
+
+.post-job-submit:hover:not(:disabled) {
+  background: #2857b9;
+  border-color: #2857b9;
+  transform: translateY(-1px);
+}
+
+.post-job-submit:disabled,
+.post-job-cancel:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 768px) {
+  .post-job-page {
+    padding: 0 2px 30px;
+  }
+
+  .post-job-header h1 {
+    font-size: 23px;
+  }
+
+  .post-job-section {
+    padding: 20px;
+  }
+
+  .post-job-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .post-job-field.full-width {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .post-job-header {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .post-job-header-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+  }
+
+  .post-job-header h1 {
+    font-size: 20px;
+  }
+
+  .post-job-header p {
+    font-size: 12px;
+  }
+
+  .post-job-section {
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .post-job-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .post-job-cancel,
+  .post-job-submit {
+    width: 100%;
+  }
+}

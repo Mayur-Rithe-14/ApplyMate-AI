@@ -53,6 +53,14 @@ export const AuthProvider = ({children}) => {
     return response.data;
   };
 
+  // Register company.
+  const registerCompany = async (companyData) => {
+    const response = await api.post("/auth/register-company", companyData);
+
+    setUser(response.data.user);
+    return response.data;
+  };
+
   // Logout user.
   const logout = async () => {
     try {
@@ -69,6 +77,7 @@ export const AuthProvider = ({children}) => {
         loading,
         login,
         register,
+        registerCompany,
         logout,
         checkAuth,
       }}
