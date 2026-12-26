@@ -127,4 +127,41 @@ export const deleteAdminJob = async (jobId) => {
   return response.data;
 };
 
+// ========================================
+// APPLICATION APIs
+// ========================================
+
+// Apply for a job
+export const applyForJob = async (applicationData) => {
+  const response = await api.post("/applications", applicationData);
+  return response.data;
+};
+
+// Get logged-in user's applications
+export const getMyApplications = async () => {
+  const response = await api.get("/applications/my");
+  return response.data;
+};
+
+// Get applications received by the company
+export const getCompanyApplications = async () => {
+  const response = await api.get("/applications/company");
+  return response.data;
+};
+
+// Update application status (Company)
+export const updateApplicationStatus = async (applicationId, data) => {
+  const response = await api.patch(
+    `/applications/${applicationId}/status`,
+    data,
+  );
+  return response.data;
+};
+
+// Withdraw an application (Job Seeker)
+export const withdrawApplication = async (applicationId) => {
+  const response = await api.patch(`/applications/${applicationId}/withdraw`);
+  return response.data;
+};
+
 export default api;

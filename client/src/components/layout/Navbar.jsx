@@ -1,3 +1,5 @@
+import {useState} from "react";
+
 import {
   LayoutDashboard,
   FileSearch,
@@ -8,22 +10,39 @@ import {
   Settings,
   BriefcaseBusiness,
   LogOut,
+  ChevronDown,
 } from "lucide-react";
 
-import {useNavigate, NavLink} from "react-router-dom";
+import {useNavigate, NavLink, useLocation} from "react-router-dom";
+
 import {useAuth} from "../../context/AuthContext";
+
+import "./Navbar.css";
 
 const Navbar = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+
   const {user, logout} = useAuth();
 
-  const navItems = [
+  const [moreOpen, setMoreOpen] = useState(false);
+
+  const mainItems = [
     {name: "Dashboard", icon: LayoutDashboard, path: "/"},
+    {name: "Browse Jobs", icon: BriefcaseBusiness, path: "/jobs"},
+    {name: "My Applications", icon: FileSearch, path: "/applications"},
     {name: "AI CV Matching", icon: FileSearch, path: "/matching"},
-    {name: "Cover Letters", icon: Mail, path: "/cover-letters"},
+  ];
+
+  const moreItems = [
+    {name: "Cover Letters", icon: Mail, apath: "/cover-letters"},
     {name: "AI Interview", icon: BrainCircuit, path: "/interview"},
     {name: "Activities", icon: Activity, path: "/activities"},
   ];
+
+  const isMoreActive = moreItems.some(
+    (item) => location.pathname === item.path,
+  );
 
   const handleLogout = async () => {
     try {
@@ -40,7 +59,6 @@ const Navbar = () => {
 
   return (
     <header className="navbar">
-      {/* Brand */}
       <NavLink to="/" className="brand">
         <div className="brand-icon">
           <BriefcaseBusiness size={21} />
@@ -51,9 +69,8 @@ const Navbar = () => {
         </span>
       </NavLink>
 
-      {/* Navigation Links */}
       <nav className="nav-links">
-        {navItems.map((item) => {
+        {mainItems.map((item) => {
           const Icon = item.icon;
 
           return (
@@ -70,16 +87,57 @@ const Navbar = () => {
             </NavLink>
           );
         })}
+
+        <div className="nav-more-wrapper">
+          <button
+            type="button"
+            className={`nav-link nav-more-btn ${isMoreActive ? "active" : ""}`}
+            onClick={() => setMoreOpen((prev) => !prev)}
+            aria-expanded={moreOpen}
+          >
+            <span>More</span>
+
+            <ChevronDown
+              size={16}
+              className={moreOpen ? "chevron-rotated" : ""}
+            />
+          </button>
+
+          {moreOpen && (
+            <div className="nav-more-dropdown">
+              {moreItems.map((item) => {
+                const Icon = item.icon;
+
+                return (
+                  <NavLink
+                    key={item.name}
+                    to={item.path}
+                    onClick={() => setMoreOpen(false)}
+                    className={({isActive}) =>
+                      isActive ? "nav-more-item active" : "nav-more-item"
+                    }
+                  >
+                    <Icon size={17} />
+                    <span>{item.name}</span>
+                  </NavLink>
+                );
+              })}
+            </div>
+          )}
+        </div>
       </nav>
 
-      {/* Right Side Actions */}
       <div className="nav-actions">
-        <button className="icon-button" aria-label="Notifications">
+        <button
+          className="icon-button"
+          aria-label="Notifications"
+          type="button"
+        >
           <Bell size={19} />
           <span className="notification-dot"></span>
         </button>
 
-        <button className="icon-button" aria-label="Settings">
+        <button className="icon-button" aria-label="Settings" type="button">
           <Settings size={19} />
         </button>
 
@@ -93,6 +151,7 @@ const Navbar = () => {
           onClick={handleLogout}
           title="Logout"
           aria-label="Logout"
+          type="button"
         >
           <LogOut size={19} />
         </button>

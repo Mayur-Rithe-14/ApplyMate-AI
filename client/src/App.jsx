@@ -7,6 +7,8 @@ import CompanyLayout from "./components/layout/CompanyLayout";
 import AdminLayout from "./components/layout/AdminLayout";
 
 import Dashboard from "./pages/Dashboard";
+import BrowseJobs from "./pages/BrowseJobs";
+import JobDetails from "./pages/JobDetails";
 import CVMatching from "./pages/CVMatching";
 import CompanyDashboard from "./pages/company/CompanyDashboard";
 import PostJob from "./pages/company/PostJob";
@@ -17,6 +19,8 @@ import Register from "./pages/auth/Register";
 import CompanyRegister from "./pages/auth/CompanyRegister";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import Jobs from "./pages/admin/Jobs";
+import CompanyJobDetails from "./pages/company/CompanyJobDetails";
+import MyApplications from "./pages/MyApplications";
 
 // Authentication protection
 const ProtectedRoute = ({children}) => {
@@ -82,6 +86,48 @@ const App = () => {
               <RoleRoute allowedRole="user">
                 <AppLayout>
                   <CVMatching />
+                </AppLayout>
+              </RoleRoute>
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Browse Jobs Route */}
+        <Route
+          path="/jobs"
+          element={
+            <ProtectedRoute>
+              <RoleRoute allowedRole="user">
+                <AppLayout>
+                  <BrowseJobs />
+                </AppLayout>
+              </RoleRoute>
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Individual Job Details Route */}
+        <Route
+          path="/jobs/:id"
+          element={
+            <ProtectedRoute>
+              <RoleRoute allowedRole="user">
+                <AppLayout>
+                  <JobDetails />
+                </AppLayout>
+              </RoleRoute>
+            </ProtectedRoute>
+          }
+        />
+
+        {/* My Applications Route */}
+        <Route
+          path="/applications"
+          element={
+            <ProtectedRoute>
+              <RoleRoute allowedRole="user">
+                <AppLayout>
+                  <MyApplications />
                 </AppLayout>
               </RoleRoute>
             </ProtectedRoute>
@@ -162,6 +208,19 @@ const App = () => {
                 <AdminLayout>
                   <Jobs />
                 </AdminLayout>
+              </RoleRoute>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/company/jobs/:id"
+          element={
+            <ProtectedRoute>
+              <RoleRoute allowedRole="company">
+                <CompanyLayout>
+                  <CompanyJobDetails />
+                </CompanyLayout>
               </RoleRoute>
             </ProtectedRoute>
           }
