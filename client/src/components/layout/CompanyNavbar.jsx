@@ -2,6 +2,7 @@ import {
   LayoutDashboard,
   PlusCircle,
   BriefcaseBusiness,
+  ClipboardList,
   Bell,
   Settings,
   LogOut,
@@ -25,6 +26,11 @@ const CompanyNavbar = () => {
       icon: PlusCircle,
       path: "/company/jobs/new",
     },
+    {
+      name: "Applications",
+      icon: ClipboardList,
+      path: "/company/applications",
+    },
   ];
 
   const handleLogout = async () => {
@@ -38,7 +44,6 @@ const CompanyNavbar = () => {
 
   const getInitial = () => {
     const name = user?.profile?.companyName || user?.companyName || user?.name;
-
     return name?.charAt(0).toUpperCase() || "C";
   };
 
@@ -50,7 +55,6 @@ const CompanyNavbar = () => {
 
   return (
     <header className="navbar">
-      {/* Brand */}
       <NavLink to="/company" className="brand">
         <div className="brand-icon">
           <BriefcaseBusiness size={21} />
@@ -61,7 +65,6 @@ const CompanyNavbar = () => {
         </span>
       </NavLink>
 
-      {/* Company Navigation */}
       <nav className="nav-links">
         {navItems.map((item) => {
           const Icon = item.icon;
@@ -82,7 +85,6 @@ const CompanyNavbar = () => {
         })}
       </nav>
 
-      {/* Right Side Actions */}
       <div className="nav-actions">
         <button
           className="icon-button"
@@ -92,11 +94,7 @@ const CompanyNavbar = () => {
           <Bell size={19} />
         </button>
 
-        <button
-          className="icon-button"
-          aria-label="Settings"
-          type="button"
-        >
+        <button className="icon-button" aria-label="Settings" type="button">
           <Settings size={19} />
         </button>
 

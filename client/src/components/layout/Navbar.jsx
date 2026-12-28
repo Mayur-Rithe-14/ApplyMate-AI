@@ -35,7 +35,7 @@ const Navbar = () => {
   ];
 
   const moreItems = [
-    {name: "Cover Letters", icon: Mail, apath: "/cover-letters"},
+    {name: "Cover Letters", icon: Mail, path: "/cover-letters"},
     {name: "AI Interview", icon: BrainCircuit, path: "/interview"},
     {name: "Activities", icon: Activity, path: "/activities"},
   ];

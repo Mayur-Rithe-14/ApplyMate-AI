@@ -14,9 +14,13 @@ import {
   ExternalLink,
   LoaderCircle,
   AlertCircle,
+  X,
+  FileText,
+  Send,
+  CheckCircle,
 } from "lucide-react";
 
-import {getJobById} from "../services/api";
+import {getJobById, applyForJob} from "../services/api";
 
 import "./JobDetails.css";
 
@@ -27,6 +31,13 @@ const JobDetails = () => {
   const [job, setJob] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+
+  // Application Modal
+  const [showApplyModal, setShowApplyModal] = useState(false);
+  const [coverLetter, setCoverLetter] = useState("");
+  const [applying, setApplying] = useState(false);
+  const [applyError, setApplyError] = useState("");
+  const [applySuccess, setApplySuccess] = useState(false);
 
   useEffect(() => {
     const fetchJob = async () => {
@@ -107,6 +118,56 @@ const JobDetails = () => {
     return mode || "Not specified";
   };
 
+  const handleApplyClick = () => {
+    if (!job.companyId) {
+      if (job.applicationUrl) {
+        window.open(job.applicationUrl, "_blank", "noopener,noreferrer");
+      } else {
+        setApplyError(
+          "This job does not currently support online applications.",
+        );
+      }
+
+      return;
+    }
+
+    setApplyError("");
+    setCoverLetter("");
+    setApplySuccess(false);
+    setShowApplyModal(true);
+  };
+
+  const handleSubmitApplication = async (e) => {
+    e.preventDefault();
+
+    try {
+      setApplying(true);
+      setApplyError("");
+
+      await applyForJob({
+        jobId: job._id,
+        coverLetter: coverLetter.trim(),
+      });
+
+      setApplySuccess(true);
+    } catch (err) {
+      setApplyError(
+        err.response?.data?.message ||
+          "Failed to submit application. Please try again.",
+      );
+    } finally {
+      setApplying(false);
+    }
+  };
+
+  const closeApplyModal = () => {
+    if (applying) return;
+
+    setShowApplyModal(false);
+    setApplyError("");
+    setApplySuccess(false);
+  };
+
   if (loading) {
     return (
       <div className="job-details-loading">
@@ -120,9 +181,7 @@ const JobDetails = () => {
     return (
       <div className="job-details-error">
         <AlertCircle size={40} />
-
         <h2>Job Details Unavailable</h2>
-
         <p>{error || "This job could not be found."}</p>
 
         <button onClick={() => navigate("/jobs")}>
@@ -135,7 +194,6 @@ const JobDetails = () => {
 
   return (
     <div className="job-details-page">
-      {/* Back Navigation */}
       <button className="job-details-back" onClick={() => navigate("/jobs")}>
         <ArrowLeft size={18} />
         Back to Browse Jobs
@@ -154,9 +212,7 @@ const JobDetails = () => {
 
           <div className="job-details-heading">
             <p className="job-details-industry">{job.industry}</p>
-
             <h1>{job.title}</h1>
-
             <p className="job-details-company-name">{job.company}</p>
 
             <div className="job-details-meta">
@@ -179,34 +235,28 @@ const JobDetails = () => {
         </div>
 
         <div className="job-details-header-action">
-          {job.applicationUrl ? (
-            <a
-              href={job.applicationUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="job-details-apply-button"
-            >
-              Apply Now
-              <ExternalLink size={17} />
-            </a>
-          ) : (
-            <button className="job-details-apply-disabled" disabled>
-              Application Link Unavailable
-            </button>
-          )}
+          <button
+            className="job-details-apply-button"
+            onClick={handleApplyClick}
+          >
+            Apply Now
+            {job.companyId ? <Send size={17} /> : <ExternalLink size={17} />}
+          </button>
         </div>
       </section>
+
+      {applyError && !showApplyModal && (
+        <div className="applications-error">{applyError}</div>
+      )}
 
       {/* Main Content */}
       <div className="job-details-layout">
         <main className="job-details-content">
-          {/* Description */}
           <section className="job-details-section">
             <h2>Job Description</h2>
             <p className="job-details-description">{job.description}</p>
           </section>
 
-          {/* Responsibilities */}
           <section className="job-details-section">
             <h2>Key Responsibilities</h2>
 
@@ -226,7 +276,6 @@ const JobDetails = () => {
             )}
           </section>
 
-          {/* Requirements */}
           <section className="job-details-section">
             <h2>Requirements</h2>
 
@@ -244,7 +293,6 @@ const JobDetails = () => {
             )}
           </section>
 
-          {/* Skills */}
           <section className="job-details-section">
             <h2>Required Skills</h2>
 
@@ -269,7 +317,6 @@ const JobDetails = () => {
               <div className="job-overview-icon">
                 <Banknote size={19} />
               </div>
-
               <div>
                 <span>Salary</span>
                 <strong>{formatSalary()}</strong>
@@ -280,7 +327,6 @@ const JobDetails = () => {
               <div className="job-overview-icon">
                 <GraduationCap size={19} />
               </div>
-
               <div>
                 <span>Experience</span>
                 <strong>{formatExperience()}</strong>
@@ -291,7 +337,6 @@ const JobDetails = () => {
               <div className="job-overview-icon">
                 <BriefcaseBusiness size={19} />
               </div>
-
               <div>
                 <span>Employment Type</span>
                 <strong>{job.employmentType}</strong>
@@ -302,7 +347,6 @@ const JobDetails = () => {
               <div className="job-overview-icon">
                 <MapPin size={19} />
               </div>
-
               <div>
                 <span>Location</span>
                 <strong>{formatLocation()}</strong>
@@ -313,7 +357,6 @@ const JobDetails = () => {
               <div className="job-overview-icon">
                 <Clock size={19} />
               </div>
-
               <div>
                 <span>Work Mode</span>
                 <strong>{formatWorkMode(job.workMode)}</strong>
@@ -324,7 +367,6 @@ const JobDetails = () => {
               <div className="job-overview-icon">
                 <CalendarDays size={19} />
               </div>
-
               <div>
                 <span>Application Deadline</span>
                 <strong>{formatDeadline()}</strong>
@@ -347,6 +389,136 @@ const JobDetails = () => {
           </section>
         </aside>
       </div>
+
+      {/* Apply Modal */}
+      {showApplyModal && (
+        <div className="apply-modal-overlay" onClick={closeApplyModal}>
+          <div className="apply-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="apply-modal-header">
+              <div>
+                <span className="apply-modal-label">Job Application</span>
+                <h2>{job.title}</h2>
+                <p>{job.company}</p>
+              </div>
+
+              <button
+                className="apply-modal-close"
+                type="button"
+                onClick={closeApplyModal}
+                disabled={applying}
+                aria-label="Close application modal"
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            {applySuccess ? (
+              <div className="apply-modal-success">
+                <div className="apply-success-icon">
+                  <CheckCircle size={38} />
+                </div>
+
+                <h2>Application Submitted!</h2>
+
+                <p>
+                  Your application for <strong>{job.title}</strong> at{" "}
+                  <strong>{job.company}</strong> has been submitted
+                  successfully.
+                </p>
+
+                <button
+                  type="button"
+                  className="apply-modal-submit"
+                  onClick={() => navigate("/applications")}
+                >
+                  View My Applications
+                </button>
+
+                <button
+                  type="button"
+                  className="apply-modal-secondary"
+                  onClick={closeApplyModal}
+                >
+                  Close
+                </button>
+              </div>
+            ) : (
+              <form
+                className="apply-modal-form"
+                onSubmit={handleSubmitApplication}
+              >
+                <div className="apply-resume-info">
+                  <FileText size={21} />
+
+                  <div>
+                    <strong>Your saved resume</strong>
+                    <p>
+                      ApplyMate AI will attach your existing uploaded resume
+                      automatically.
+                    </p>
+                  </div>
+                </div>
+
+                <label htmlFor="application-cover-letter">
+                  Cover Letter <span>(Optional)</span>
+                </label>
+
+                <textarea
+                  id="application-cover-letter"
+                  value={coverLetter}
+                  onChange={(e) => setCoverLetter(e.target.value)}
+                  placeholder="Introduce yourself and explain why you're a good fit for this role..."
+                  maxLength={5000}
+                  rows={7}
+                />
+
+                <div className="apply-cover-letter-count">
+                  {coverLetter.length}/5000 characters
+                </div>
+
+                {applyError && (
+                  <div className="apply-modal-error">
+                    <AlertCircle size={17} />
+                    <span>{applyError}</span>
+                  </div>
+                )}
+
+                <div className="apply-modal-actions">
+                  <button
+                    type="button"
+                    className="apply-modal-secondary"
+                    onClick={closeApplyModal}
+                    disabled={applying}
+                  >
+                    Cancel
+                  </button>
+
+                  <button
+                    type="submit"
+                    className="apply-modal-submit"
+                    disabled={applying}
+                  >
+                    {applying ? (
+                      <>
+                        <LoaderCircle
+                          size={17}
+                          className="job-details-spinner"
+                        />
+                        Submitting...
+                      </>
+                    ) : (
+                      <>
+                        <Send size={17} />
+                        Submit Application
+                      </>
+                    )}
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 };

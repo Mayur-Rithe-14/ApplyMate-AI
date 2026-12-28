@@ -164,4 +164,14 @@ export const withdrawApplication = async (applicationId) => {
   return response.data;
 };
 
+// ========================================
+// AI RESUME MATCHING APIs
+// ========================================
+
+// Analyze resume against a selected job using AI
+export const analyzeResumeWithAI = async (jobId) => {
+  const response = await api.post(`/matching/ai/${jobId}`);
+  return response.data;
+};
+
 export default api;

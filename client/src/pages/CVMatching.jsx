@@ -14,7 +14,7 @@ import {
   ExternalLink,
 } from "lucide-react";
 
-import api, {getPublishedJobs} from "../services/api";
+import api, {getPublishedJobs, analyzeResumeWithAI} from "../services/api";
 
 // Format salary received from the backend
 const formatSalary = (salary) => {
@@ -107,6 +107,16 @@ const CVMatching = () => {
   const [resumeMessage, setResumeMessage] = useState("");
   const [resumeError, setResumeError] = useState("");
   const [showTips, setShowTips] = useState(true);
+
+  const [aiAnalysis, setAiAnalysis] = useState(null);
+  const [aiAnalysisLoading, setAiAnalysisLoading] = useState(false);
+  const [aiAnalysisError, setAiAnalysisError] = useState("");
+
+  // Clear previous AI results when the selected job or resume changes
+  useEffect(() => {
+    setAiAnalysis(null);
+    setAiAnalysisError("");
+  }, [selectedJob?.id, resumeDetails?.parsedAt]);
 
   // Get match percentage for a particular job
   const getMatchPercentage = (jobId) => {
@@ -341,6 +351,35 @@ const CVMatching = () => {
     }
 
     window.open(selectedJob.applicationUrl, "_blank", "noopener,noreferrer");
+  };
+
+  const handleAIAnalysis = async () => {
+    if (!selectedJob?.id) {
+      setAiAnalysisError("Please select a job first.");
+      return;
+    }
+
+    if (!resumeDetails) {
+      setAiAnalysisError("Please upload your resume first.");
+      return;
+    }
+
+    try {
+      setAiAnalysisLoading(true);
+      setAiAnalysisError("");
+      setAiAnalysis(null);
+
+      const response = await analyzeResumeWithAI(selectedJob.id);
+
+      setAiAnalysis(response.analysis);
+    } catch (error) {
+      setAiAnalysisError(
+        error.response?.data?.message ||
+          "Unable to analyze your resume. Please try again.",
+      );
+    } finally {
+      setAiAnalysisLoading(false);
+    }
   };
 
   return (
@@ -852,6 +891,159 @@ const CVMatching = () => {
                       No matching result is available for this job.
                     </div>
                   )}
+
+                {/* ========================================
+                    GROQ AI RESUME ANALYSIS
+                ======================================== */}
+                <div className="ai-analysis-section">
+                  <div className="details-divider" />
+
+                  <div className="ai-analysis-heading">
+                    <h3>
+                      <Sparkles size={18} />
+                      AI Resume Analysis
+                    </h3>
+                    <p>
+                      Get an intelligent evaluation of your resume against this
+                      job.
+                    </p>
+                  </div>
+
+                  <button
+                    className="primary-button ai-analyze-button"
+                    onClick={handleAIAnalysis}
+                    disabled={!resumeDetails || aiAnalysisLoading}
+                  >
+                    <Sparkles size={17} />
+                    {aiAnalysisLoading
+                      ? "Analyzing Your Resume..."
+                      : aiAnalysis
+                        ? "Analyze Again"
+                        : "Analyze with AI"}
+                  </button>
+
+                  {!resumeDetails && (
+                    <p className="ai-analysis-message">
+                      Upload your resume first to use AI analysis.
+                    </p>
+                  )}
+
+                  {aiAnalysisError && (
+                    <div className="ai-analysis-error" role="alert">
+                      {aiAnalysisError}
+                    </div>
+                  )}
+
+                  {aiAnalysisLoading && (
+                    <div className="ai-analysis-message">
+                      <Sparkles size={18} />
+                      AI is reviewing your resume and comparing it with the job
+                      requirements. Please wait...
+                    </div>
+                  )}
+
+                  {aiAnalysis && (
+                    <div className="ai-analysis-results">
+                      <div className="ai-score-card">
+                        <div className="ai-score-number">
+                          {aiAnalysis.matchScore}%
+                        </div>
+                        <div>
+                          <strong>{aiAnalysis.matchLevel} Match</strong>
+                          <p>AI Match Score</p>
+                        </div>
+                      </div>
+
+                      <div className="ai-result-block">
+                        <h4>AI Assessment</h4>
+                        <p>{aiAnalysis.summary}</p>
+                      </div>
+
+                      <div className="ai-result-block">
+                        <h4>Candidate Strengths</h4>
+                        {aiAnalysis.strengths?.length > 0 ? (
+                          <ul>
+                            {aiAnalysis.strengths.map((item, index) => (
+                              <li key={index}>{item}</li>
+                            ))}
+                          </ul>
+                        ) : (
+                          <p>No specific strengths identified.</p>
+                        )}
+                      </div>
+
+                      <div className="ai-result-block">
+                        <h4>Matching Skills</h4>
+                        <div className="ai-skill-list">
+                          {aiAnalysis.matchingSkills?.length > 0 ? (
+                            aiAnalysis.matchingSkills.map((skill, index) => (
+                              <span className="matched-skill" key={index}>
+                                {skill}
+                              </span>
+                            ))
+                          ) : (
+                            <p>No matching skills identified.</p>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="ai-result-block">
+                        <h4>Skills to Improve</h4>
+                        <div className="ai-skill-list">
+                          {aiAnalysis.missingSkills?.length > 0 ? (
+                            aiAnalysis.missingSkills.map((skill, index) => (
+                              <span className="missing-skill" key={index}>
+                                {skill}
+                              </span>
+                            ))
+                          ) : (
+                            <p>No major missing skills identified.</p>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="ai-result-block">
+                        <h4>Experience Analysis</h4>
+                        <p>{aiAnalysis.experienceAnalysis}</p>
+                      </div>
+
+                      <div className="ai-result-block">
+                        <h4>Improvement Suggestions</h4>
+                        {aiAnalysis.improvementSuggestions?.length > 0 ? (
+                          <ul>
+                            {aiAnalysis.improvementSuggestions.map(
+                              (item, index) => (
+                                <li key={index}>{item}</li>
+                              ),
+                            )}
+                          </ul>
+                        ) : (
+                          <p>No suggestions available.</p>
+                        )}
+                      </div>
+
+                      <div className="ai-result-block">
+                        <h4>Interview Preparation</h4>
+                        {aiAnalysis.interviewPreparation?.length > 0 ? (
+                          <ul>
+                            {aiAnalysis.interviewPreparation.map(
+                              (item, index) => (
+                                <li key={index}>{item}</li>
+                              ),
+                            )}
+                          </ul>
+                        ) : (
+                          <p>No interview questions available.</p>
+                        )}
+                      </div>
+
+                      <p className="ai-analysis-disclaimer">
+                        AI-generated assessment for guidance only. This score
+                        does not represent your probability of getting hired.
+                      </p>
+                    </div>
+                  )}
+                </div>
 
                 <div className="details-divider" />
 

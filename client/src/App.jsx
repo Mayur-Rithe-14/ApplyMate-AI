@@ -21,6 +21,7 @@ import AdminDashboard from "./pages/admin/AdminDashboard";
 import Jobs from "./pages/admin/Jobs";
 import CompanyJobDetails from "./pages/company/CompanyJobDetails";
 import MyApplications from "./pages/MyApplications";
+import CompanyApplications from "./pages/company/CompanyApplications";
 
 // Authentication protection
 const ProtectedRoute = ({children}) => {
@@ -155,6 +156,20 @@ const App = () => {
               <RoleRoute allowedRole="company">
                 <CompanyLayout>
                   <PostJob />
+                </CompanyLayout>
+              </RoleRoute>
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Company Applications Route */}
+        <Route
+          path="/company/applications"
+          element={
+            <ProtectedRoute>
+              <RoleRoute allowedRole="company">
+                <CompanyLayout>
+                  <CompanyApplications />
                 </CompanyLayout>
               </RoleRoute>
             </ProtectedRoute>
