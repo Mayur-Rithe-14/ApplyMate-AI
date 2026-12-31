@@ -22,6 +22,8 @@ import Jobs from "./pages/admin/Jobs";
 import CompanyJobDetails from "./pages/company/CompanyJobDetails";
 import MyApplications from "./pages/MyApplications";
 import CompanyApplications from "./pages/company/CompanyApplications";
+import CoverLetter from "./pages/CoverLetter";
+import Interview from "./pages/Interview";
 
 // Authentication protection
 const ProtectedRoute = ({children}) => {
@@ -80,6 +82,7 @@ const App = () => {
           }
         />
 
+        {/* AI CV Matching Route */}
         <Route
           path="/matching"
           element={
@@ -87,6 +90,34 @@ const App = () => {
               <RoleRoute allowedRole="user">
                 <AppLayout>
                   <CVMatching />
+                </AppLayout>
+              </RoleRoute>
+            </ProtectedRoute>
+          }
+        />
+
+        {/* AI Cover Letter Route */}
+        <Route
+          path="/cover-letters"
+          element={
+            <ProtectedRoute>
+              <RoleRoute allowedRole="user">
+                <AppLayout>
+                  <CoverLetter />
+                </AppLayout>
+              </RoleRoute>
+            </ProtectedRoute>
+          }
+        />
+
+        {/* AI Interview Preparation Route */}
+        <Route
+          path="/interview"
+          element={
+            <ProtectedRoute>
+              <RoleRoute allowedRole="user">
+                <AppLayout>
+                  <Interview />
                 </AppLayout>
               </RoleRoute>
             </ProtectedRoute>

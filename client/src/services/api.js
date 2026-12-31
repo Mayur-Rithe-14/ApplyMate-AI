@@ -174,4 +174,50 @@ export const analyzeResumeWithAI = async (jobId) => {
   return response.data;
 };
 
+// ========================================
+// AI COVER LETTER APIs
+// ========================================
+
+// Generate an AI cover letter for a selected job
+export const generateCoverLetter = async (jobId, tone = "professional") => {
+  const response = await api.post(`/cover-letters/${jobId}/generate`, {
+    tone,
+  });
+
+  return response.data;
+};
+
+// ========================================
+// AI INTERVIEW PREPARATION APIs
+// ========================================
+
+// Generate AI interview questions for a selected job
+export const generateInterviewQuestions = async (
+  jobId,
+  category = "mixed",
+  difficulty = "medium",
+) => {
+  const response = await api.post(`/interviews/${jobId}/questions`, {
+    category,
+    difficulty,
+  });
+
+  return response.data;
+};
+
+// Evaluate a candidate's interview answer
+export const evaluateInterviewAnswer = async (
+  question,
+  answer,
+  category = "technical",
+) => {
+  const response = await api.post("/interviews/evaluate", {
+    question,
+    answer,
+    category,
+  });
+
+  return response.data;
+};
+
 export default api;

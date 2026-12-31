@@ -12,6 +12,8 @@ import resumeRoutes from "./routes/resumeRoutes.js";
 import matchingRoutes from "./routes/matchingRoutes.js";
 import companyJobRoutes from "./routes/companyJobRoutes.js";
 import applicationRoutes from "./routes/applicationRoutes.js";
+import coverLetterRoutes from "./routes/coverLetterRoutes.js";
+import interviewRoutes from "./routes/interviewRoutes.js";
 import healthRoutes from "./routes/healthRoutes.js";
 
 const app = express();
@@ -62,6 +64,8 @@ app.use("/api/resumes", resumeRoutes);
 app.use("/api/matching", matchingRoutes);
 app.use("/api/company/jobs", companyJobRoutes);
 app.use("/api/applications", applicationRoutes);
+app.use("/api/cover-letters", coverLetterRoutes);
+app.use("/api/interviews", interviewRoutes);
 
 // Default route
 app.get("/", (req, res) => {
